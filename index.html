@@ -1668,7 +1668,7 @@ window.IE = window.IE || {};
           if (s2) {
             ctx.save();
             ctx.globalCompositeOperation = 'lighter';
-            ctx.globalAlpha = Math.min(0.55, e.hitT * 14) * alpha;
+            ctx.globalAlpha = Math.min(0.30, e.hitT * 2.6) * alpha;
             ctx.drawImage(s2, px - dw / 2, baseY - hPx, dw, hPx);
             ctx.restore();
           }
@@ -1737,7 +1737,7 @@ window.IE = window.IE || {};
         if (s2) {
           ctx.save();
           ctx.globalCompositeOperation = 'lighter';
-          ctx.globalAlpha = Math.min(0.5, b.hitT * 14) * alpha;
+          ctx.globalAlpha = Math.min(0.28, b.hitT * 2.2) * alpha;
           ctx.drawImage(s2, px - dw / 2, baseY - hPx, dw, hPx);
           ctx.restore();
         }
@@ -2693,7 +2693,7 @@ window.IE = window.IE || {};
     const b = S.boss;
     if (!b || b.dead) return;
     b.hp -= dmg;
-    b.hitT = 0.12;
+    b.hitT = Math.max(b.hitT, dmg >= 20 ? 0.2 : 0.07);
     if (b.hp <= 0) {
       b.hp = 0; b.dead = true; S.bossDead = 0;
       S.slowmo = 0.9;
@@ -2933,7 +2933,7 @@ window.IE = window.IE || {};
   E.damageEnemy = function (e, dmg, byRam) {
     if (e.dead) return;
     e.hp -= dmg;
-    e.hitT = 0.1;
+    e.hitT = Math.max(e.hitT, dmg >= 14 ? 0.16 : 0.06);
     if (e.hp <= 0) E.kill(e, byRam);
   };
   E.damageObs = function (e, byRam) {
