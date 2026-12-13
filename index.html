@@ -4668,8 +4668,12 @@ window.IE = window.IE || {};
     el.hudScrap.textContent = s.scrap;
     const sec = D.sectors[s.sector] || D.sectors[0];
     el.hudSector.textContent = s.endless ? '끝없는 철로' : sec.name;
-    el.hudDist.textContent = Math.floor(s.dist) + ' m' + (s.endless && (s.loopMul || 1) > 1 ? ' · ×' + s.loopMul.toFixed(2) : '');
-    if (el.hudDist && (s.endless && (s.loopMul || 1) > 1)) el.hudDist.title = '끝없는 철로 고철 배율 ×' + s.loopMul.toFixed(2);
+    const distTxt = Math.floor(s.dist) + ' m' + (s.endless && (s.loopMul || 1) > 1 ? ' · ×' + s.loopMul.toFixed(2) : '');
+    if (lastHud.dist !== distTxt) {
+      lastHud.dist = distTxt;
+      el.hudDist.textContent = distTxt;
+      el.hudDist.title = (s.endless && (s.loopMul || 1) > 1) ? '끝없는 철로 고철 배율 ×' + s.loopMul.toFixed(2) : '';
+    }
     // 선로 갈림길 선택 결과 — 상단 선로 칩이 고른 선로의 색으로 남는다
     const hasLine = s.forkPick === 'express' || s.forkPick === 'coal';
     if (el.hud) el.hud.classList.toggle('has-line', hasLine);
