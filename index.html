@@ -3480,7 +3480,7 @@ window.IE = window.IE || {};
     $('clrBoss').textContent = (boss ? boss.name : '보스') + ' 격파';
     $('clrRows').innerHTML = [
       ['도달 거리', Math.floor(s.dist) + ' m'], ['격파', s.kills],
-      ['남은 선체', Math.round(s.hull)], ['돌파 보상', '+' + bonus],
+      ['남은 선체', Math.round(s.hull)], ['보스 보상', '+' + (boss ? boss.scrap : 0)],
     ].map((x) => '<div class="r"><em>' + x[0] + '</em><b>' + x[1] + '</b></div>').join('');
     $('clrScrap').textContent = '+' + (bonus + (boss ? boss.scrap : 0));
     const nextIdx = Math.min(3, s.sector + 1);
