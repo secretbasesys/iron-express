@@ -3684,6 +3684,12 @@ window.IE = window.IE || {};
     if (IE.P.data.sound === false) IE.A.mute(true);
     IE.R.load(() => {
       IE.UI.init();
+      let rzT = 0;
+      window.addEventListener('resize', () => {
+        clearTimeout(rzT);
+        rzT = setTimeout(() => { IE.R.resize(); if (IE.E.S && IE.E.S.phase === 'run') IE.UI.syncHUD(true); }, 120);
+      });
+      window.addEventListener('orientationchange', () => setTimeout(() => IE.R.resize(), 220));
       window.addEventListener('keydown', keyDown);
       window.addEventListener('keyup', keyUp);
       window.addEventListener('blur', () => { if (S) E.boost(false); });
